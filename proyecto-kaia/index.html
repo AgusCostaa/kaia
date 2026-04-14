@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIA Custom Cakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vino: #7A1B35;
+    --crema: #F5E8D8;
+    --rosa: #A0506A;
+    --teal: #1D5C5C;
+    --verde: #2A4A2A;
+    --durazno: #F0C4A0;
+    --crema-oscuro: #E8D5C4;
+    --crema-medio: #EDD9C6;
+    --texto: #3a2020;
+    --texto-suave: #7a5c5c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--crema);
+    color: var(--texto);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .overline {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rosa);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: 0.12em;
+    color: var(--vino);
+    line-height: 1.2;
+  }
+  .btn-vino {
+    display: inline-block;
+    background: var(--vino);
+    color: var(--crema);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border: 1px solid var(--vino);
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn-vino:hover { background: transparent; color: var(--vino); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--vino);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border: 1px solid var(--vino);
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--vino); color: var(--crema); }
+  .separator { width: 60px; height: 1px; background: var(--vino); margin: 0 auto; opacity: 0.4; }
+  .separator-left { width: 60px; height: 1px; background: var(--vino); margin: 0; opacity: 0.4; }
+  .diamond::before { content: '◆'; font-size: 7px; color: var(--rosa); margin-right: 8px; vertical-align: middle; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(245, 232, 216, 0.85);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122, 27, 53, 0.12);
+    padding: 0 clamp(20px, 5vw, 60px); height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.6rem; letter-spacing: 0.35em; color: var(--vino); text-decoration: none; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vino); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rosa); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; background: none; border: none; }
+  .hamburger span { display: block; width: 22px; height: 1px; background: var(--vino); transition: transform 0.3s, opacity 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; background: rgba(245, 232, 216, 0.97); backdrop-filter: blur(12px); z-index: 999; padding: 30px 40px; border-bottom: 1px solid rgba(122, 27, 53, 0.12); }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a { display: block; font-family: 'Lato', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--vino); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(122,27,53,0.1); }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 100px clamp(20px, 6vw, 80px) 60px; }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hero-bg svg { position: absolute; width: 100%; height: 100%; }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 700px; }
+  .hero-monogram { width: 90px; height: 90px; border: 1.5px solid var(--vino); display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; position: relative; }
+  .hero-monogram::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(122,27,53,0.3); }
+  .hero-monogram span { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.8rem; color: var(--vino); letter-spacing: 0.05em; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(4.5rem, 14vw, 9rem); letter-spacing: 0.3em; color: var(--vino); line-height: 0.9; text-transform: uppercase; margin-bottom: 10px; }
+  .hero-subtitle { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--rosa); margin-bottom: 22px; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--texto-suave); letter-spacing: 0.05em; margin-bottom: 38px; line-height: 1.6; }
+
+  #carrusel { padding: 90px clamp(20px, 5vw, 60px); background: var(--crema); position: relative; overflow: hidden; }
+  #carrusel .section-header { text-align: center; margin-bottom: 50px; }
+  #carrusel .section-header .section-title { margin: 12px 0 16px; }
+  .carousel-wrapper { position: relative; overflow: hidden; }
+  .carousel-track { display: flex; gap: 20px; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); will-change: transform; }
+  .carousel-slide { flex: 0 0 calc(33.333% - 14px); aspect-ratio: 3/2; background: var(--crema-oscuro); border: 1px solid rgba(122, 27, 53, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; cursor: pointer; }
+  .carousel-slide img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--crema); border: 1px solid var(--vino); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: background 0.2s, color 0.2s; color: var(--vino); }
+  .carousel-btn:hover { background: var(--vino); color: var(--crema); }
+  .carousel-btn:hover svg { stroke: var(--crema); }
+  .carousel-btn svg { stroke: var(--vino); transition: stroke 0.2s; }
+  .carousel-prev { left: -22px; }
+  .carousel-next { right: -22px; }
+  .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+  .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(122,27,53,0.2); border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; padding: 0; }
+  .carousel-dot.active { background: var(--vino); transform: scale(1.2); }
+
+  #servicios { padding: 90px clamp(20px, 5vw, 60px); background: linear-gradient(180deg, var(--crema-medio) 0%, var(--crema) 100%); position: relative; }
+  #servicios .section-header { text-align: center; margin-bottom: 55px; }
+  #servicios .section-header .section-title { margin: 12px 0; }
+  .servicios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+  .card { background: var(--crema); border: 1px solid rgba(122,27,53,0.15); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(122, 27, 53, 0.12); border-color: var(--vino); }
+  .card-img { aspect-ratio: 4/3; position: relative; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .card-img img { transform: scale(1.04); }
+  .card-overlay { position: absolute; inset: 0; background: rgba(122,27,53,0.45); opacity: 0; transition: opacity 0.3s; }
+  .card:hover .card-overlay { opacity: 1; }
+  .card-body { padding: 22px 24px 26px; }
+  .card-number { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 0.25em; color: var(--vino); opacity: 0.6; margin-bottom: 6px; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.35rem; letter-spacing: 0.08em; color: var(--texto); margin-bottom: 8px; line-height: 1.3; }
+  .card-desc { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 13px; line-height: 1.65; color: var(--texto-suave); margin-bottom: 20px; }
+
+  #empresas { padding: 90px clamp(20px, 5vw, 60px); background: var(--crema); position: relative; overflow: hidden; }
+  .empresas-inner { max-width: 700px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .empresas-inner .section-title { margin: 14px 0 18px; }
+  .empresas-inner p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.05rem, 2vw, 1.2rem); font-weight: 300; line-height: 1.8; color: var(--texto-suave); margin-bottom: 34px; letter-spacing: 0.03em; }
+  .empresas-deco { position: absolute; inset: 0; pointer-events: none; }
+
+  #galeria { padding: 90px clamp(20px, 5vw, 60px); background: var(--crema-medio); }
+  #galeria .section-header { text-align: center; margin-bottom: 50px; }
+  #galeria .section-header .section-title { margin: 12px 0; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .gallery-item { aspect-ratio: 1; background: var(--crema-oscuro); border: 1px solid rgba(122,27,53,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; overflow: hidden; position: relative; transition: border-color 0.3s; }
+  .gallery-item:hover { border-color: var(--vino); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.4s ease; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item-overlay { position: absolute; inset: 0; background: rgba(122,27,53,0.0); transition: background 0.3s; display: flex; align-items: center; justify-content: center; }
+  .gallery-item:hover .gallery-item-overlay { background: rgba(122,27,53,0.3); }
+  .gallery-item-overlay svg { opacity: 0; transition: opacity 0.3s; stroke: white; }
+  .gallery-item:hover .gallery-item-overlay svg { opacity: 1; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(20,8,12,0.92); z-index: 9000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .lightbox.open { opacity: 1; pointer-events: all; }
+  .lightbox-img { max-width: 88vw; max-height: 82vh; object-fit: contain; border: 1px solid rgba(122,27,53,0.4); }
+  .lightbox-close { position: absolute; top: 24px; right: 28px; background: none; border: none; color: rgba(245,232,216,0.7); font-size: 2rem; cursor: pointer; font-family: 'Lato', sans-serif; font-weight: 300; line-height: 1; transition: color 0.2s; }
+  .lightbox-close:hover { color: white; }
+  .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 1px solid rgba(245,232,216,0.3); color: rgba(245,232,216,0.7); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.2s, color 0.2s; font-size: 1.2rem; }
+  .lightbox-nav:hover { border-color: white; color: white; }
+  .lightbox-prev { left: 20px; }
+  .lightbox-next { right: 20px; }
+
+  #contacto { padding: 90px clamp(20px, 5vw, 60px); background: var(--crema); text-align: center; }
+  #contacto .section-title { margin: 14px 0 12px; }
+  #contacto .sub-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--texto-suave); margin-bottom: 44px; letter-spacing: 0.03em; }
+  .contact-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .contact-btn { display: flex; align-items: center; gap: 12px; padding: 18px 36px; border: 1px solid var(--vino); background: transparent; text-decoration: none; color: var(--vino); transition: background 0.3s, color 0.3s; min-width: 220px; justify-content: space-between; }
+  .contact-btn:hover { background: var(--vino); color: var(--crema); }
+  .contact-btn:hover .contact-btn-icon svg { stroke: var(--crema); }
+  .contact-btn-left { display: flex; align-items: center; gap: 12px; }
+  .contact-btn-icon svg { stroke: var(--vino); transition: stroke 0.3s; }
+  .contact-btn-text { text-align: left; }
+  .contact-btn-label { display: block; font-family: 'Lato', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.65; margin-bottom: 2px; }
+  .contact-btn-action { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.08em; }
+  .contact-btn-arrow { font-size: 1.2rem; transition: transform 0.2s; }
+  .contact-btn:hover .contact-btn-arrow { transform: translateX(4px); }
+
+  footer { background: var(--vino); color: rgba(245,232,216,0.75); padding: 28px clamp(20px, 5vw, 60px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 0.9rem; letter-spacing: 0.2em; color: rgba(245,232,216,0.75); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-family: 'Lato', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,232,216,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(245,232,216,1); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .carousel-slide { flex: 0 0 calc(100% - 0px); }
+    .servicios-grid { grid-template-columns: 1fr; max-width: 480px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .carousel-prev { left: 0; }
+    .carousel-next { right: 0; }
+    .contact-btns { flex-direction: column; align-items: center; }
+    .contact-btn { min-width: 280px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .carousel-slide { flex: 0 0 calc(50% - 10px); }
+    .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .swipe-hint { display: none; font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: var(--rosa); text-transform: uppercase; opacity: 0.6; text-align: center; margin-top: 16px; }
+  @media (max-width: 768px) { .swipe-hint { display: block; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">KAIA</a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#empresas">Empresas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
+  <a href="#galeria" onclick="closeMobileMenu()">Galería</a>
+  <a href="#empresas" onclick="closeMobileMenu()">Empresas</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="1280" cy="160" rx="320" ry="320" fill="#A0506A" opacity="0.07"/>
+      <ellipse cx="120" cy="720" rx="280" ry="280" fill="#1D5C5C" opacity="0.06"/>
+      <ellipse cx="200" cy="200" rx="180" ry="180" fill="#F0C4A0" opacity="0.12"/>
+      <ellipse cx="1350" cy="780" rx="200" ry="200" fill="#7A1B35" opacity="0.05"/>
+      <g transform="translate(1380, 80)" opacity="0.12">
+        <line x1="0" y1="0" x2="0" y2="-90" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="63" y2="-64" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="90" y2="0" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="63" y2="64" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="90" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-63" y2="64" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-90" y2="0" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-63" y2="-64" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="38" y2="-82" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="82" y2="-38" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="82" y2="38" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="38" y2="82" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="-38" y2="82" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="-82" y2="38" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="-82" y2="-38" stroke="#7A1B35" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="-38" y2="-82" stroke="#7A1B35" stroke-width="0.7"/>
+      </g>
+      <g transform="translate(60, 820)" opacity="0.08">
+        <line x1="0" y1="0" x2="0" y2="-70" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="49" y2="-49" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="70" y2="0" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="49" y2="49" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="70" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-49" y2="49" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-70" y2="0" stroke="#7A1B35" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-49" y2="-49" stroke="#7A1B35" stroke-width="1"/>
+      </g>
+      <line x1="120" y1="450" x2="500" y2="450" stroke="#7A1B35" stroke-width="0.5" opacity="0.15"/>
+      <line x1="940" y1="450" x2="1320" y2="450" stroke="#7A1B35" stroke-width="0.5" opacity="0.15"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-monogram reveal"><span>K</span></div>
+    <div class="overline reveal reveal-delay-1">Buenos Aires · Hecho a mano</div>
+    <h1 class="hero-name reveal reveal-delay-2">KAIA</h1>
+    <p class="hero-subtitle reveal reveal-delay-3">Custom Cakes</p>
+    <p class="hero-tagline reveal reveal-delay-4">Cada torta, una historia.<br>Cada detalle, un gesto de amor.</p>
+    <a href="#servicios" class="btn-vino reveal reveal-delay-4">Ver servicios</a>
+  </div>
+</section>
+
+<section id="carrusel">
+  <div class="section-header reveal">
+    <span class="overline">Nuestros trabajos</span>
+    <h2 class="section-title">Cada detalle, hecho a mano</h2>
+    <div class="separator"></div>
+  </div>
+  <div class="carousel-wrapper reveal">
+    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Anterior">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 2L4 8L10 14" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide"><img src="img/arandanos.jfif" alt="Arándanos"></div>
+      <div class="carousel-slide"><img src="img/desayuno2.jfif" alt="Arándanos 2"></div>
+      <div class="carousel-slide"><img src="img/cajademadera.jfif" alt="Caja de madera"></div>
+      <div class="carousel-slide"><img src="img/cajademadera2.jfif" alt="Caja de madera 2"></div>
+      <div class="carousel-slide"><img src="img/chessecake.jfif" alt="Cheesecake"></div>
+      <div class="carousel-slide"><img src="img/cookie.jfif" alt="Cookie"></div>
+      <div class="carousel-slide"><img src="img/cookie2.jfif" alt="Cookie 2"></div>
+      <div class="carousel-slide"><img src="img/cookienavideña.jfif" alt="Cookie navideña"></div>
+      <div class="carousel-slide"><img src="img/cookies3.jfif" alt="Cookies"></div>
+      <div class="carousel-slide"><img src="img/cookies4.jfif" alt="Cookies 4"></div>
+      <div class="carousel-slide"><img src="img/desayuno.jfif" alt="Desayuno"></div>
+      <div class="carousel-slide"><img src="img/arandanos2.jfif" alt="Desayuno 2"></div>
+      <div class="carousel-slide"><img src="img/lemon.jfif" alt="Lemon cake"></div>
+      <div class="carousel-slide"><img src="img/minicakes.jfif" alt="Mini cakes"></div>
+      <div class="carousel-slide"><img src="img/redvelvet.jfif" alt="Red velvet"></div>
+    </div>
+    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Siguiente">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 2L12 8L6 14" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+  <p class="swipe-hint">Deslizá para ver más →</p>
+</section>
+
+<section id="servicios">
+  <div class="section-header reveal">
+    <span class="overline">Lo que hacemos</span>
+    <h2 class="section-title">Nuestros servicios</h2>
+    <div class="separator"></div>
+  </div>
+  <div class="servicios-grid">
+    <div class="card reveal reveal-delay-1">
+      <div class="card-img">
+        <img src="img/desayuno3.jfif" alt="Desayunos">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">01</p>
+        <h3 class="card-title">Desayunos</h3>
+        <p class="card-desc">Desayunos dulces y salados armados con amor, perfectos para sorprender en cualquier ocasión.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSebX1qce8_yTs_pIi0Lk1CtF-YsmPDn3AA1iTbalY6EN0zhqA/viewform" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <div class="card-img">
+        <img src="img/tortapersonalizada.jfif" alt="Tortas decoradas">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">02</p>
+        <h3 class="card-title">Tortas decoradas</h3>
+        <p class="card-desc">Diseños únicos y personalizados para celebraciones que merecen algo especial.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSey8BItSSVuSnaXNLj12SBwOoFkdCnt-Z_dDjA-m_KRX2Tv_A/viewform" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-3">
+      <div class="card-img">
+        <img src="img/tortaclasica.jfif" alt="Tortas clásicas">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">03</p>
+        <h3 class="card-title">Tortas clásicas</h3>
+        <p class="card-desc">Las recetas de siempre, con la calidad y el cariño de siempre. Sabores que reconfortan.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSchVJxEJt4PHUzwGX9wr1R8dTLeTG5U7FhhRl7NLpwr-Cz0vg/viewform" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-1">
+      <div class="card-img">
+        <img src="img/cookies3.jfif" alt="Cookies">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">04</p>
+        <h3 class="card-title">Cookies</h3>
+        <p class="card-desc">Cookies artesanales con rellenos generosos y acabados decorativos únicos.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdRO3G4hS8ehDB2CmwNfMihOVktma65skepSC0XAz9wyEVb9Q/viewform" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <div class="card-img">
+        <img src="img/petitfour.jfif" alt="Petit fours">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">05</p>
+        <h3 class="card-title">Petit fours</h3>
+        <p class="card-desc">Bocados elegantes y delicados, perfectos para eventos y celebraciones refinadas.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScgcVz0X-hP5YN-8MDYf0KvqU0K6-IzYVJwJrP1ofRAL5SIBQ/viewform" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-3">
+      <div class="card-img">
+        <img src="img/cajademadera.jfif" alt="Cajas de desayuno">
+        <div class="card-overlay"></div>
+      </div>
+      <div class="card-body">
+        <p class="card-number">06</p>
+        <h3 class="card-title">Cajas de desayuno de madera</h3>
+        <p class="card-desc">Cajas de madera presentadas con detalle para regalar momentos únicos e inolvidables.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSflgQUFiZjTsDhGV0br8_XpDZMZu0u8GXH9JIWwaXglK7Vp7g/viewform?fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnWpeZsNbcqAz_lxHUkryAZensbKnxpkPJHCE0qDDQqQM4qxsW9LPCDE6u13I_aem_Zzy45IP2ZcoOTHuGlcd3wA" target="_blank" class="btn-vino">Hacer pedido</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="empresas">
+  <div class="empresas-deco">
+    <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+      <ellipse cx="720" cy="250" rx="500" ry="320" fill="none" stroke="#7A1B35" stroke-width="0.8" opacity="0.08"/>
+      <ellipse cx="720" cy="250" rx="400" ry="240" fill="none" stroke="#7A1B35" stroke-width="0.5" opacity="0.06"/>
+      <rect x="580" y="80" width="280" height="340" fill="none" stroke="#A0506A" stroke-width="0.6" opacity="0.08"/>
+      <polygon points="720,30 730,50 720,70 710,50" fill="#7A1B35" opacity="0.1"/>
+      <polygon points="720,430 730,450 720,470 710,450" fill="#7A1B35" opacity="0.1"/>
+    </svg>
+  </div>
+  <div class="empresas-inner">
+    <div class="reveal">
+      <span class="overline">Pedidos especiales</span>
+      <h2 class="section-title">Mesas dulces &amp;<br>Pedidos empresariales</h2>
+      <div class="separator" style="margin: 18px auto 22px;"></div>
+      <p>Armamos mesas dulces y pedidos corporativos completamente personalizados. Trabajamos con empresas, eventos y celebraciones de cualquier escala. Consultanos para cotizar sin compromiso.</p>
+      <a href="https://wa.me/5491134200129" target="_blank" class="btn-vino">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="section-header reveal">
+    <span class="overline">Inspiración</span>
+    <h2 class="section-title">Galería de trabajos</h2>
+    <div class="separator"></div>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<section id="contacto">
+  <div class="reveal">
+    <span class="overline">Estamos para vos</span>
+    <h2 class="section-title">¿Hablamos?</h2>
+    <div class="separator" style="margin: 18px auto 16px;"></div>
+    <p class="sub-tagline">Escribinos, seguinos, y dejate sorprender.</p>
+  </div>
+  <div class="contact-btns reveal reveal-delay-2">
+    <a href="https://www.instagram.com/kaiacustomcakes/" target="_blank" class="contact-btn">
+      <div class="contact-btn-left">
+        <div class="contact-btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="contact-btn-text">
+          <span class="contact-btn-label">Instagram</span>
+          <span class="contact-btn-action">Seguinos</span>
+        </div>
+      </div>
+      <span class="contact-btn-arrow">→</span>
+    </a>
+    <a href="https://wa.me/5491134200129" target="_blank" class="contact-btn">
+      <div class="contact-btn-left">
+        <div class="contact-btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="contact-btn-text">
+          <span class="contact-btn-label">WhatsApp</span>
+          <span class="contact-btn-action">Escribinos</span>
+        </div>
+      </div>
+      <span class="contact-btn-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">KAIA Custom Cakes &nbsp;·&nbsp; © 2026</span>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/kaiacustomcakes/" target="_blank">Instagram</a>
+    <a href="https://wa.me/5491134200129" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+  <div id="lightboxContent"></div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+</div>
+
+<script>
+// ─── GALERÍA ───
+const galeriaFotos = [
+  { src: 'img/cookie.jfif', alt: 'Arándanos' },
+  { src: 'img/cajademadera2.jfif', alt: 'Caja de madera' },
+  { src: 'img/chessecake.jfif', alt: 'Cheesecake' },
+  { src: 'img/arandanos.jfif', alt: 'Cookie' },
+  { src: 'img/cookie2.jfif', alt: 'Cookie 2' },
+  { src: 'img/cookienavideña.jfif', alt: 'Cookie navideña' },
+  { src: 'img/cookies4.jfif', alt: 'Cookies' },
+  { src: 'img/desayuno.jfif', alt: 'Desayuno' },
+  { src: 'img/desayuno2.jfif', alt: 'Desayuno 2' },
+  { src: 'img/desayuno4.jfif', alt: 'Desayuno 4' },
+  { src: 'img/lemon.jfif', alt: 'Lemon cake' },
+  { src: 'img/minicakes.jfif', alt: 'Mini cakes' },
+  { src: 'img/pancakes.jfif', alt: 'Pancakes' },
+  { src: 'img/redvelvet2.jfif', alt: 'Pancakes 1' },
+  { src: 'img/pancakes2.jfif', alt: 'Pancakes 2' },
+  { src: 'img/pavlova.jfif', alt: 'Pavlova' },
+  { src: 'img/petitfour2.jfif', alt: 'Petit four 2' },
+  { src: 'img/petitfour3.jfif', alt: 'Petit four 3' },
+  { src: 'img/redvelvet.jfif', alt: 'Red velvet' },
+  { src: 'img/torta1.jfif', alt: 'Red velvet 2' },
+  { src: 'img/pancakes1.jfif', alt: 'Torta 1' },
+  { src: 'img/torta2.jfif', alt: 'Torta 2' },
+  { src: 'img/torta3.jfif', alt: 'Torta 3' },
+  { src: 'img/cajademadera.jfif', alt: 'Torta 3' }
+];
+
+(function() {
+  const grid = document.getElementById('galleryGrid');
+  galeriaFotos.forEach((foto, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item reveal';
+    item.dataset.index = i;
+    item.innerHTML = `
+      <img src="${foto.src}" alt="${foto.alt}">
+      <div class="gallery-item-overlay">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+      </div>
+    `;
+    item.addEventListener('click', () => openLightbox(i));
+    grid.appendChild(item);
+  });
+})();
+
+// ─── LIGHTBOX ───
+let lightboxIndex = 0;
+const lightboxEl = document.getElementById('lightbox');
+const lightboxContent = document.getElementById('lightboxContent');
+
+function openLightbox(idx) {
+  lightboxIndex = idx;
+  renderLightbox();
+  lightboxEl.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lightboxEl.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderLightbox() {
+  const foto = galeriaFotos[lightboxIndex];
+  lightboxContent.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = foto.src;
+  img.alt = foto.alt;
+  img.className = 'lightbox-img';
+  lightboxContent.appendChild(img);
+}
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => {
+  lightboxIndex = (lightboxIndex - 1 + galeriaFotos.length) % galeriaFotos.length;
+  renderLightbox();
+});
+document.getElementById('lightboxNext').addEventListener('click', () => {
+  lightboxIndex = (lightboxIndex + 1) % galeriaFotos.length;
+  renderLightbox();
+});
+lightboxEl.addEventListener('click', e => { if (e.target === lightboxEl) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lightboxEl.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') { lightboxIndex = (lightboxIndex - 1 + galeriaFotos.length) % galeriaFotos.length; renderLightbox(); }
+  if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % galeriaFotos.length; renderLightbox(); }
+});
+
+// ─── CARRUSEL ───
+(function() {
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  const slides = track.querySelectorAll('.carousel-slide');
+  const total = slides.length;
+  let current = 0;
+  let autoplayTimer;
+
+  function getSlidesPerView() {
+    if (window.innerWidth < 769) return 1;
+    if (window.innerWidth < 1025) return 2;
+    return 3;
+  }
+  function getPageCount() { return Math.ceil(total / getSlidesPerView()); }
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < getPageCount(); i++) {
+      const btn = document.createElement('button');
+      btn.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', 'Página ' + (i + 1));
+      btn.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(btn);
+    }
+  }
+  function updateDots() {
+    dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  function goTo(page) {
+    const spv = getSlidesPerView();
+    const slideWidth = slides[0].offsetWidth + 20;
+    current = Math.max(0, Math.min(page, getPageCount() - 1));
+    track.style.transform = 'translateX(-' + (current * spv * slideWidth) + 'px)';
+    updateDots();
+  }
+  function next() { goTo((current + 1) % getPageCount()); }
+  function prev() { goTo((current - 1 + getPageCount()) % getPageCount()); }
+  document.getElementById('carouselNext').addEventListener('click', () => { next(); resetAutoplay(); });
+  document.getElementById('carouselPrev').addEventListener('click', () => { prev(); resetAutoplay(); });
+  function startAutoplay() { autoplayTimer = setInterval(next, 4000); }
+  function resetAutoplay() { clearInterval(autoplayTimer); startAutoplay(); }
+  const wrapper = track.parentElement;
+  wrapper.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
+  wrapper.addEventListener('mouseleave', startAutoplay);
+  let touchStartX = 0;
+  wrapper.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  wrapper.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { diff > 0 ? next() : prev(); resetAutoplay(); }
+  });
+  window.addEventListener('resize', () => { current = 0; track.style.transform = 'translateX(0)'; buildDots(); });
+  buildDots();
+  startAutoplay();
+})();
+
+// ─── HAMBURGER ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
